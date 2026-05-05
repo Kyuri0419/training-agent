@@ -23,9 +23,12 @@ Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. The Anthropic client 
 - Handles `tool_use` stop reason by dispatching to `_dispatch_tool` and looping back
 - Handles `end_turn` by returning the final text response
 
-`main.py` — entry point; instantiates `Agent` and calls `run()`.
+`training_agent/tools/` — tool definitions:
+- `web_search.py` — Anthropic's built-in web search tool (`web_search_20250305`), executed server-side with no client dispatch needed
 
-To add tools: define an Anthropic tool schema dict and pass it to `agent.register_tool()`, then override `_dispatch_tool` to handle the tool name and return a result.
+`main.py` — entry point; instantiates `Agent`, registers tools, and calls `run()`.
+
+**Adding a custom tool:** define an Anthropic tool schema dict, pass it to `agent.register_tool()`, and handle it in `_dispatch_tool`. Built-in Anthropic tools (like web search) are server-side and don't require `_dispatch_tool` handling.
 
 ## Stack
 
